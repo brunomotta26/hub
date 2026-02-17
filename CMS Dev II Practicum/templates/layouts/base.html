@@ -1,0 +1,36 @@
+<!--
+  templateType: "page"
+  isAvailableForNewContent: false
+-->
+<!doctype html>
+<html lang="{{ html_lang }}" {{ html_lang_dir }}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ content.html_title }}</title>
+  <meta name="description" content="{{ content.meta_description }}">
+  {# To see a full list of what's included via standard_header_includes in your account, visit http://designers.hubspot.com/docs/documentation/cms/hubl/hubl-supported-functions#standard-header-includes #}
+  {% if template_css %}
+    {{ require_css(get_asset_url(template_css)) }}
+  {% endif %}
+  {{ require_css(get_asset_url("../../css/main.css")) }}
+  {{ standard_header_includes }}
+</head>
+<body>
+
+  {% block header %}
+    {% global_partial path="../partials/header.html" %}
+  {% endblock header %}
+
+  <!-- Main Content -->
+  <main id="main">
+    {% block body %}{% endblock %}
+  </main>
+
+  {% block footer %}
+    {% global_partial path="../partials/footer.html" %}
+  {% endblock footer %}
+
+  {{ standard_footer_includes }}
+</body>
+</html>

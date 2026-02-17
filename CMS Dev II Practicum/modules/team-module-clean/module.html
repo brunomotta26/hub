@@ -1,0 +1,47 @@
+<section class="team">
+  <div class="team__cards">
+    {% for item in module.team_card %}
+      <div class="team__card">
+        {% if item.image.src %}
+          <img class="team__img"
+            srcset="{{ resize_image_url(item.image.src, 318) }} 318w,
+                    {{ resize_image_url(item.image.src, 340) }} 340w,
+                    {{ resize_image_url(item.image.src, 358) }} 358w,
+                    {{ resize_image_url(item.image.src, 362) }} 362w"
+            sizes="(max-width: 374px) 340px,
+                   (max-width: 767px) 358px,
+                   (max-width: 1023px) 318px,
+                   362px"
+            src="{{ item.image.src }}"
+            alt="{{ item.image.alt }}"
+            width="{{ item.image.width }}"
+            height="{{ item.image.height }}"
+            loading="lazy"
+          >
+        {% endif %}
+        <div class="team__info">
+          <div class="team__name">
+            {% inline_text field="member_name" value="{{ item.member_name }}" no_wrapper=true %}
+          </div>
+          <div class="team__title">
+            {% inline_text field="member_title" value="{{ item.member_title }}" no_wrapper=true %}
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% require_css %}
+  <style>
+    {% scope_css %}
+      .team__card {
+        {{ module.style.card.border_field.css }}
+      }
+      .team__info {
+        color: {{ module.style.team_info.text_color_field.css }};
+        background: {{ module.style.team_info.background_color.css }};
+      }
+    {% end_scope_css %}
+  </style>
+{% end_require_css %}

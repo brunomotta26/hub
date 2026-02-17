@@ -1,0 +1,41 @@
+<!--
+  templateType: global_partial
+  isAvailableForNewContent: false
+-->
+<!-- Begin partial -->
+<!-- Skip to Content Link-->
+<a href="#main" class="skip-to-main-content">Skip to Main Content</a>
+
+<!-- Header -->
+<header class="header">
+  <div class="container header__wrapper">
+    <div class="header__logo-wrapper">
+      <img
+        class="header__logo"
+        src="{{ resize_image_url(brandSettings.primaryLogo.src, 600) }}"
+        alt="{{ brandSettings.primaryLogo.alt }}"
+        width="{{ brandSettings.primaryLogo.width }}"
+        height="{{ brandSettings.primaryLogo.height }}"
+      >
+      {% module_block module "rich_text" path="@hubspot/rich_text" label="Editable Quote" %}
+        {% module_attribute "html" %}
+          <p style="margin: 0">One cat just leads to another<br>&mdash; Ernest Hemingway</p>
+        {% end_module_attribute %}
+      {% end_module_block %}
+    </div>
+    <nav class="header__nav-wrapper" aria-label="header-nav">
+      <ul class="header__nav">
+        <li class="header__nav-item">
+          <a href="https://50863660.hs-sites.com/cms-dev-ii-practicum-optimized-hubspot-page">About</a>
+        </li>
+        <li class="header__nav-item">
+          <a href="https://50863660.hs-sites.com/cms-dev-ii-practicum-optimized-hubspot-page">News</a>
+        </li>
+        <li class="header__nav-item">
+          <a href="https://50863660.hs-sites.com/cms-dev-ii-practicum-optimized-hubspot-page">Contact</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<!-- End partial -->

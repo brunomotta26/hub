@@ -1,0 +1,31 @@
+<!--
+  label: "Image and Text Section"
+  isAvailableForNewContent: true
+-->
+{{ standard_header_includes }}
+{% dnd_section %}
+
+  {% dnd_row %}
+
+    {% dnd_column width=6 %}
+      {% dnd_module path="@hubspot/image" %}
+        {% module_attribute "alt" %}Example image{% end_module_attribute %}
+      {% end_dnd_module %}
+    {% end_dnd_column %}
+
+    {% dnd_column width=6 %}
+      {% dnd_module path="@hubspot/rich_text" %}
+        {% module_attribute "html" %}
+          <h2>Image and Text</h2>
+          <p>
+            If you are seeing this text, the section is rendering correctly.
+          </p>
+        {% end_module_attribute %}
+      {% end_dnd_module %}
+    {% end_dnd_column %}
+
+  {% end_dnd_row %}
+
+{% end_dnd_section %}
+
+{{ standard_footer_includes }}
